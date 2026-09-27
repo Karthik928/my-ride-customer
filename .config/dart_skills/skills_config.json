@@ -1,0 +1,259 @@
+{
+  "version": 2,
+  "installations": {
+    "claude": {
+      "https://github.com/dart-lang/skills.git": {
+        "skills": [
+          {
+            "name": "dart-add-unit-test",
+            "installedAt": "2026-09-21T11:04:29.550124Z",
+            "contentHash": "GlfLOHC6sQYAhL6IKnUC3A==",
+            "path": "skills/dart-add-unit-test"
+          },
+          {
+            "name": "dart-build-cli-app",
+            "installedAt": "2026-09-21T10:58:04.746376Z",
+            "isInstalled": false,
+            "path": "skills/dart-build-cli-app"
+          },
+          {
+            "name": "dart-collect-coverage",
+            "installedAt": "2026-09-21T11:04:29.555689Z",
+            "contentHash": "EnueLgvRIRbjM97iWAGjcw==",
+            "path": "skills/dart-collect-coverage"
+          },
+          {
+            "name": "dart-fix-runtime-errors",
+            "installedAt": "2026-09-21T11:04:29.562831Z",
+            "contentHash": "Ri01NANoC4tdxdkmvxhc9A==",
+            "path": "skills/dart-fix-runtime-errors"
+          },
+          {
+            "name": "dart-generate-test-mocks",
+            "installedAt": "2026-09-21T11:04:29.570810Z",
+            "contentHash": "ZwpkoQSb5jJ8tWavcssjZw==",
+            "path": "skills/dart-generate-test-mocks"
+          },
+          {
+            "name": "dart-migrate-to-checks-package",
+            "installedAt": "2026-09-21T10:58:04.806200Z",
+            "isInstalled": false,
+            "path": "skills/dart-migrate-to-checks-package"
+          },
+          {
+            "name": "dart-resolve-package-conflicts",
+            "installedAt": "2026-09-21T11:04:29.589173Z",
+            "contentHash": "XGalOADk9ZMyqhIqksghRQ==",
+            "path": "skills/dart-resolve-package-conflicts"
+          },
+          {
+            "name": "dart-run-static-analysis",
+            "installedAt": "2026-09-21T11:04:29.594692Z",
+            "contentHash": "sb7toP0nbtBbDqih3i20/A==",
+            "path": "skills/dart-run-static-analysis"
+          },
+          {
+            "name": "dart-setup-ffi-assets",
+            "installedAt": "2026-09-21T10:58:04.835375Z",
+            "isInstalled": false,
+            "path": "skills/dart-setup-ffi-assets"
+          },
+          {
+            "name": "dart-use-doc-examples",
+            "installedAt": "2026-09-21T10:58:04.835375Z",
+            "isInstalled": false,
+            "path": "skills/dart-use-doc-examples"
+          },
+          {
+            "name": "dart-use-ffigen",
+            "installedAt": "2026-09-21T10:58:04.835375Z",
+            "isInstalled": false,
+            "path": "skills/dart-use-ffigen"
+          },
+          {
+            "name": "dart-use-path-package",
+            "installedAt": "2026-09-21T11:04:29.636772Z",
+            "contentHash": "R5iev3dzBFU9JHfY1J+xJQ==",
+            "path": "skills/dart-use-path-package"
+          },
+          {
+            "name": "dart-use-pattern-matching",
+            "installedAt": "2026-09-21T11:04:29.661205Z",
+            "contentHash": "coYIH1EDbvB25jmwC+HGQA==",
+            "path": "skills/dart-use-pattern-matching"
+          },
+          {
+            "name": "dart-use-primary-constructors",
+            "installedAt": "2026-09-21T11:04:29.698693Z",
+            "contentHash": "TdjZkhIWmlIkr3Xvt/GGUA==",
+            "path": "skills/dart-use-primary-constructors"
+          },
+          {
+            "name": "dart-write-documentation",
+            "installedAt": "2026-09-21T10:58:04.938883Z",
+            "isInstalled": false,
+            "path": "skills/dart-write-documentation"
+          }
+        ]
+      },
+      "https://github.com/flutter/agent-plugins.git": {
+        "skills": [
+          {
+            "name": "dart-add-unit-test",
+            "installedAt": "2026-09-21T11:04:29.711015Z",
+            "contentHash": "GlfLOHC6sQYAhL6IKnUC3A==",
+            "path": "skills/dart-add-unit-test"
+          },
+          {
+            "name": "dart-build-cli-app",
+            "installedAt": "2026-09-21T10:58:04.944280Z",
+            "isInstalled": false,
+            "path": "skills/dart-build-cli-app"
+          },
+          {
+            "name": "dart-collect-coverage",
+            "installedAt": "2026-09-21T11:04:29.715842Z",
+            "contentHash": "EnueLgvRIRbjM97iWAGjcw==",
+            "path": "skills/dart-collect-coverage"
+          },
+          {
+            "name": "dart-fix-runtime-errors",
+            "installedAt": "2026-09-21T11:04:29.721141Z",
+            "contentHash": "Ri01NANoC4tdxdkmvxhc9A==",
+            "path": "skills/dart-fix-runtime-errors"
+          },
+          {
+            "name": "dart-generate-test-mocks",
+            "installedAt": "2026-09-21T11:04:29.725759Z",
+            "contentHash": "ZwpkoQSb5jJ8tWavcssjZw==",
+            "path": "skills/dart-generate-test-mocks"
+          },
+          {
+            "name": "dart-migrate-to-checks-package",
+            "installedAt": "2026-09-21T10:58:04.961809Z",
+            "isInstalled": false,
+            "path": "skills/dart-migrate-to-checks-package"
+          },
+          {
+            "name": "dart-resolve-package-conflicts",
+            "installedAt": "2026-09-21T11:04:29.730282Z",
+            "contentHash": "XGalOADk9ZMyqhIqksghRQ==",
+            "path": "skills/dart-resolve-package-conflicts"
+          },
+          {
+            "name": "dart-run-static-analysis",
+            "installedAt": "2026-09-21T11:04:29.734882Z",
+            "contentHash": "sb7toP0nbtBbDqih3i20/A==",
+            "path": "skills/dart-run-static-analysis"
+          },
+          {
+            "name": "dart-setup-ffi-assets",
+            "installedAt": "2026-09-21T10:58:04.973241Z",
+            "isInstalled": false,
+            "path": "skills/dart-setup-ffi-assets"
+          },
+          {
+            "name": "dart-use-doc-examples",
+            "installedAt": "2026-09-21T10:58:04.973241Z",
+            "isInstalled": false,
+            "path": "skills/dart-use-doc-examples"
+          },
+          {
+            "name": "dart-use-ffigen",
+            "installedAt": "2026-09-21T10:58:04.973241Z",
+            "isInstalled": false,
+            "path": "skills/dart-use-ffigen"
+          },
+          {
+            "name": "dart-use-path-package",
+            "installedAt": "2026-09-21T11:04:29.766103Z",
+            "contentHash": "R5iev3dzBFU9JHfY1J+xJQ==",
+            "path": "skills/dart-use-path-package"
+          },
+          {
+            "name": "dart-use-pattern-matching",
+            "installedAt": "2026-09-21T11:04:29.789049Z",
+            "contentHash": "coYIH1EDbvB25jmwC+HGQA==",
+            "path": "skills/dart-use-pattern-matching"
+          },
+          {
+            "name": "dart-use-primary-constructors",
+            "installedAt": "2026-09-21T11:04:29.825030Z",
+            "contentHash": "TdjZkhIWmlIkr3Xvt/GGUA==",
+            "path": "skills/dart-use-primary-constructors"
+          },
+          {
+            "name": "dart-write-documentation",
+            "installedAt": "2026-09-21T10:58:05.074387Z",
+            "isInstalled": false,
+            "path": "skills/dart-write-documentation"
+          },
+          {
+            "name": "flutter-add-integration-test",
+            "installedAt": "2026-09-21T10:58:05.074387Z",
+            "isInstalled": false,
+            "path": "skills/flutter-add-integration-test"
+          },
+          {
+            "name": "flutter-add-widget-preview",
+            "installedAt": "2026-09-21T11:04:29.830685Z",
+            "contentHash": "8UPLdFv2m9xMFaesYVXjbQ==",
+            "path": "skills/flutter-add-widget-preview"
+          },
+          {
+            "name": "flutter-add-widget-test",
+            "installedAt": "2026-09-21T11:04:29.836215Z",
+            "contentHash": "6OCqiVCfsjHOad5Hc9OY5w==",
+            "path": "skills/flutter-add-widget-test"
+          },
+          {
+            "name": "flutter-apply-architecture-best-practices",
+            "installedAt": "2026-09-21T11:04:29.840370Z",
+            "contentHash": "+ialr/875KUrzVW/OS1FiA==",
+            "path": "skills/flutter-apply-architecture-best-practices"
+          },
+          {
+            "name": "flutter-build-responsive-layout",
+            "installedAt": "2026-09-21T11:04:29.845144Z",
+            "contentHash": "YO2ecXhOQITKo55w6HhzuQ==",
+            "path": "skills/flutter-build-responsive-layout"
+          },
+          {
+            "name": "flutter-fix-layout-issues",
+            "installedAt": "2026-09-21T11:04:29.849485Z",
+            "contentHash": "j0uanfx7IsyrXTaDa1qmwQ==",
+            "path": "skills/flutter-fix-layout-issues"
+          },
+          {
+            "name": "flutter-implement-json-serialization",
+            "installedAt": "2026-09-21T11:04:29.855527Z",
+            "contentHash": "gg5UEDTdhV2nNcBj+5vlSA==",
+            "path": "skills/flutter-implement-json-serialization"
+          },
+          {
+            "name": "flutter-setup-declarative-routing",
+            "installedAt": "2026-09-21T11:04:29.877785Z",
+            "contentHash": "zdhYcKwlUx8cPYm7Z1SisQ==",
+            "path": "skills/flutter-setup-declarative-routing"
+          },
+          {
+            "name": "flutter-setup-localization",
+            "installedAt": "2026-09-21T10:58:05.208543Z",
+            "isInstalled": false,
+            "path": "skills/flutter-setup-localization"
+          },
+          {
+            "name": "flutter-use-http-package",
+            "installedAt": "2026-09-21T11:04:29.884054Z",
+            "contentHash": "W1uHRbsRv71JbbByUSw+iA==",
+            "path": "skills/flutter-use-http-package"
+          }
+        ]
+      }
+    }
+  },
+  "suggestedRepos": [
+    "https://github.com/dart-lang/skills.git",
+    "https://github.com/flutter/agent-plugins.git"
+  ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release / profile policy: HTTPS only.
+
+  Debug builds override this whole file from src/debug/res/xml/, which is where
+  cleartext is permitted for local backends. Do not re-enable cleartext here.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

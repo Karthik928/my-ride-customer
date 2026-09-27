@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only override of src/main/res/xml/network_security_config.xml.
+
+  Cleartext is permitted here so a local backend on http://10.0.2.2:PORT (or a
+  LAN IP) can be reached during development. The dev tunnel itself is HTTPS and
+  does not need this.
+
+  This file is not packaged into profile or release builds — those use the
+  HTTPS-only config in src/main.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

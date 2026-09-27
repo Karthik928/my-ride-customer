@@ -1,0 +1,39 @@
+{
+  "_comment": [
+    "Template for android/app/google-services.json, which is gitignored.",
+    "Do not fill this in by hand — generate the real file instead:",
+    "  dart pub global activate flutterfire_cli",
+    "  flutterfire configure --project=<your-firebase-project>",
+    "That writes both android/app/google-services.json and",
+    "lib/firebase_options.dart with the values for your own project.",
+    "Without it, Firebase.initializeApp() in lib/main.dart fails at startup and",
+    "push notifications do not work."
+  ],
+  "project_info": {
+    "project_number": "YOUR_MESSAGING_SENDER_ID",
+    "project_id": "your-firebase-project",
+    "storage_bucket": "your-firebase-project.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "YOUR_ANDROID_APP_ID",
+        "android_client_info": {
+          "package_name": "com.karthik.myride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "YOUR_ANDROID_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

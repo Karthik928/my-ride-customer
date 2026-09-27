@@ -1,0 +1,18 @@
+# Template for android/key.properties — copy to `key.properties` and fill in.
+#
+# key.properties holds keystore passwords and is gitignored. Never commit it,
+# and never commit the .jks/.keystore file itself.
+#
+# To generate an upload keystore (once, and keep the backup somewhere safe —
+# losing it means you can no longer update the app on Play):
+#
+#   keytool -genkey -v -keystore upload-keystore.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+#
+# storeFile is resolved relative to android/app/, so a keystore placed at
+# android/upload-keystore.jks is referenced as ../upload-keystore.jks
+
+storeFile=../upload-keystore.jks
+storePassword=
+keyAlias=upload
+keyPassword=

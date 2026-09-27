@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand navy (AppColors.brandPrimary). Tints the notification icon and
+         app name in the shade; Android lightens it on a dark shade for
+         contrast. -->
+    <color name="notification_color">#FF0C1E3E</color>
+</resources>

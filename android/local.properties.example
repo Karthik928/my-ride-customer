@@ -1,0 +1,27 @@
+# Template for android/local.properties — machine-local Android config.
+#
+# local.properties is gitignored and must never be committed. The Flutter tool
+# writes the sdk.dir / flutter.sdk entries itself on first build; the Google Maps
+# key below has to be added by hand.
+#
+# ── Google Maps API key (native map rendering) ───────────────────────────────
+#
+# Read by android/app/build.gradle.kts into the com.google.android.geo.API_KEY
+# manifest placeholder. There is no default: a missing key fails the build
+# rather than shipping a placeholder that renders a blank grey map.
+#
+# CI can supply it without this file, either way:
+#   ./gradlew assembleRelease -PGOOGLE_MAPS_API_KEY=...
+#   GOOGLE_MAPS_API_KEY=... flutter build apk
+#
+# This key should be restricted in Google Cloud Console to this app's package
+# name (com.karthik.myride) plus its signing SHA-1. That restriction is what makes it
+# safe to ship inside the APK, where it is always extractable.
+#
+# NOTE: the Dart side does NOT read this file. Places / Geocoding / Directions
+# calls made from Dart read Env.googleMapsKey, supplied at build time with
+#   --dart-define=GOOGLE_MAPS_KEY=...
+# Those are Web Service APIs and cannot be restricted by package name, so they
+# want a *different*, IP-restricted key — see lib/core/env.dart.
+
+GOOGLE_MAPS_API_KEY=

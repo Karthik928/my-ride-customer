@@ -1,0 +1,179 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ─── Permissions ──────────────────────────────────────────────────── -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- SOS: calls the rider's emergency contact straight away once an alert
+         has been sent, instead of leaving the number waiting in the dialer.
+         Asked for at that moment; refused, the SOS opens a text instead.
+         Telephony stays optional so tablets can still install the app. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <!-- Required on Android 13+ (API 33+) to show notifications.
+         Also what the ride foreground service notification depends on: without
+         it the service still runs, but silently, which is the one case worth
+         asking for the permission before a ride starts. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- ─── Ride background service ──────────────────────────────────────
+         Keeps the ride lifecycle moving while the app is backgrounded.
+
+         dataSync, not location: the service polls /api/customers/active-ride,
+         which already carries pickup, drop, driver location and category. It
+         never reads the device GPS, so neither FOREGROUND_SERVICE_LOCATION nor
+         ACCESS_BACKGROUND_LOCATION is needed here.
+
+         WAKE_LOCK is for the poll loop: a foreground service keeps the process
+         alive but does not keep the CPU awake, so with the screen off the ticks
+         would drift with the device sleep cycle. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- ─── Backup ────────────────────────────────────────────────────────
+         Auto Backup is off. It is on by default, and what it was carrying is
+         the problem: the app's SharedPreferences went to the rider's Google
+         Drive and were restored onto any device they signed into. That file
+         used to hold the auth token in plaintext (it is in Keystore-backed
+         storage now, which is device-bound and would not have restored
+         usefully anyway), and the native myride_ride_background file still
+         holds a ride snapshot — driver name and phone, the ride OTP, pickup
+         and drop addresses.
+
+         Nothing in this app depends on Auto Backup: theme and language are the
+         only things worth keeping across a reinstall, and both are trivially
+         re-chosen. dataExtractionRules covers Android 12+ (cloud backup and
+         device-to-device transfer), fullBackupContent covers 11 and below, and
+         allowBackup="false" makes both moot — they are declared so the intent
+         survives someone flipping allowBackup back on. -->
+    <application
+        android:label="MyRide"
+        android:name="${applicationName}"
+        android:icon="@mipmap/launcher_icon"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- ─── FCM: Default Notification Channel ───────────────────────── -->
+        <!-- Must match the channel id defined in FCMService._channel -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="high_importance_channel" />
+
+        <!-- ─── FCM: Default Notification Icon ──────────────────────────── -->
+        <!-- The MyRide logo as a white-on-transparent silhouette. The status
+             bar keeps only a small icon's alpha channel, so a full-colour
+             launcher icon draws as a solid blob; this was also pointing at
+             mipmap/ic_launcher, which is still Flutter's default logo — the
+             generated MyRide icon is mipmap/launcher_icon. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+
+        <!-- ─── FCM: Default Notification Colour ────────────────────────── -->
+        <!-- Tints the icon and app name in the notification shade. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_color" />
+
+        <!-- ─── Main Activity ────────────────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Shared trips: myride://track-trip?rideId=… opens the ride
+                 someone shared on the shared trip screen. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="myride" android:host="track-trip" />
+            </intent-filter>
+            <!-- app_links delivers links to Dart. Flutter's own deep linking
+                 would push the link as a route as well, and it drops the
+                 host — "track-trip" — along the way. -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="false" />
+        </activity>
+
+        <!-- ─── Ride Lifecycle Foreground Service ───────────────────────
+             Not exported: it is started only from this app, by
+             RideServiceController, and has no reason to be reachable from
+             outside. stopWithTask keeps the agreed scope — the service dies
+             with a swipe-kill rather than trying to outlive it. -->
+        <service
+            android:name=".ride.RideLifecycleService"
+            android:enabled="true"
+            android:exported="false"
+            android:stopWithTask="true"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Google Maps API Key -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${GOOGLE_MAPS_API_KEY}" />
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+
+    </application>
+
+    <!-- ─── Package visibility (Android 11 / API 30+) ─────────────────────
+         Without these, the dialer, mail client and browser are invisible to
+         the app: url_launcher's canLaunchUrl answers false and launchUrl
+         throws, so the Call / Email / WhatsApp rows on Help & Support look
+         like buttons that do nothing. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <!-- https: — WhatsApp (wa.me) and any other web link. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- tel: — support phone line, and the SOS sheet's 112. -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <!-- mailto: — support inbox. -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <!-- sms: — the in-ride "share trip" action. -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <!-- sms: as url_launcher actually opens it (ACTION_VIEW) — the SOS
+             sheet's "text my emergency contact", which has to work with no
+             mobile data. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="sms" />
+        </intent>
+    </queries>
+
+</manifest>
